@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=cut-pet
+Comment=Hyprland desktop AI pet
+Exec=cut-pet
+Icon=cut-pet
+Terminal=false
+Categories=Utility;
+StartupNotify=false

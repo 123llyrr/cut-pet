@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+appimage=/opt/cut-pet/cut-pet.AppImage
+
+if [[ ! -x "$appimage" ]]; then
+  printf 'cut-pet AppImage not found or not executable: %s\n' "$appimage" >&2
+  exit 1
+fi
+
+exec "$appimage" "$@"

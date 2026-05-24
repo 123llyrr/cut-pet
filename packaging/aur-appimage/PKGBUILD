@@ -1,0 +1,40 @@
+# Maintainer: REPLACE_ME <REPLACE_ME@example.com>
+
+pkgname=cut-pet-appimage
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Borderless Hyprland/Wayland desktop AI pet (AppImage package)'
+arch=('x86_64')
+url='https://github.com/REPLACE_ME/cut-pet'
+license=('custom')
+depends=('fuse2' 'grim' 'wl-clipboard' 'procps-ng')
+optdepends=(
+  'hyprland: target compositor and cursor tracking integration'
+  'slurp: fallback screenshot area selection when used outside the app selector'
+  'codex: Codex AI backend'
+  'opencode: OpenCode AI backend'
+  'super-claude-code: Super Claude AI backend'
+)
+options=('!strip')
+
+_appimage="cut-pet-${pkgver}-x86_64.AppImage"
+source_x86_64=(
+  "${_appimage}::https://github.com/REPLACE_ME/cut-pet/releases/download/v${pkgver}/${_appimage}"
+  'cut-pet'
+  'cut-pet.desktop'
+  'cut-pet.svg'
+)
+noextract=("${_appimage}")
+sha256sums_x86_64=(
+  'SKIP'
+  '6db2c0430a32c86aeecd34092c6ad9ad40e0dc872bed0278b62df24a0aaecc06'
+  '879aaed81526cfdbda3464ff7522819e3bad94923a1541efc4e48479960225f2'
+  '027eaa18f2de51df38bb4abfed51ab0b69dba7ebe8d3dc2f3554f91820272556'
+)
+
+package() {
+  install -Dm755 "${srcdir}/${_appimage}" "${pkgdir}/opt/cut-pet/cut-pet.AppImage"
+  install -Dm755 "${srcdir}/cut-pet" "${pkgdir}/usr/bin/cut-pet"
+  install -Dm644 "${srcdir}/cut-pet.desktop" "${pkgdir}/usr/share/applications/cut-pet.desktop"
+  install -Dm644 "${srcdir}/cut-pet.svg" "${pkgdir}/usr/share/icons/hicolor/scalable/apps/cut-pet.svg"
+}
